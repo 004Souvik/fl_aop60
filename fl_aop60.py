@@ -95,8 +95,7 @@ header {
 
 #data loading
 data = joblib.load("data.joblib")
-cell_explainer = joblib.load("cell_explainer.joblib")
-protein_explainer = joblib.load("protein_explainer.joblib")
+
 cell_model = data[0]
 prot_model = data[1]
 cell_tr = data[2]
@@ -107,7 +106,8 @@ cell_des = data[6]
 prot_des = data[7]
 cell_xtr = cell_tr.iloc[:,:-1]
 prot_xtr = prot_tr.iloc[:,:-1]
-
+cell_explainer = shap.Explainer(cell_model)
+protein_explainer = shap.Explainer(prot_model)
 
 
 def scale(df1, df2):
