@@ -106,8 +106,11 @@ cell_des = data[6]
 prot_des = data[7]
 cell_xtr = cell_tr.iloc[:,:-1]
 prot_xtr = prot_tr.iloc[:,:-1]
-cell_explainer = shap.Explainer(cell_model)
-protein_explainer = shap.Explainer(prot_model)
+
+cell_xtr1,__ = scale(cell_xtr, cell_xtr)
+prot_xtr1,__ = scale(prot_xtr, prot_xtr)
+cell_explainer = shap.Explainer(cell_model, cell_xtr1)
+protein_explainer = shap.Explainer(prot_model, prot_xtr1)
 
 
 def scale(df1, df2):
