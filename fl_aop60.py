@@ -515,7 +515,7 @@ def home_page():
                             ">
                                 {toxicity_class}*
                             </h2>
-                            <h6> *Compared to reference chemical</h6>
+                            <h6> *Based on training response mean</h6>
 
                             <hr style="border: 1px solid {result_border};">
 
