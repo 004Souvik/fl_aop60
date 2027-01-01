@@ -1,16 +1,16 @@
 # FL_AOP60_predictor
 
-### AOP60 Information-Guided Machine Learning Tool for Predicting the Hepatotoxic Potential of Chemicals
+### AOP60 Information-Guided Machine Learning Tool for Predicting the Hepatic Steatosis Potential of Chemicals
 
-\<p align="center">   \<strong>FL_AOP60_predictor\</strong> \</p>
+FL_AOP60_predictor
 
-\<p align="center">   A machine learning-based computational tool for the rapid screening and prediction of chemical hepatotoxic potential using an Adverse Outcome Pathway (AOP60)-informed approach. \</p>
+A machine learning-based computational tool for the rapid screening and prediction of chemical hepatic steatosis potential using an Adverse Outcome Pathway (AOP60)-informed approach.
 
 ---
 
 ## Overview
 
-**FL_AOP60_predictor** is a Python-based web application developed using Streamlit for the quantitative prediction and computational screening of the hepatotoxic potential of chemicals.
+**FL_AOP60_predictor** is a Python-based web application developed using Streamlit for the quantitative prediction and computational screening of the hepatic steatosis potential of chemicals.
 
 The application employs an **AOP60 information-guided approach**, incorporating structural and mechanistic information associated with the activation of the Pregnane X Receptor (PXR) to support the assessment of chemical-induced hepatotoxic potential.
 
@@ -26,14 +26,14 @@ Adverse Outcome Pathways (AOPs) provide a structured framework for describing th
 
 PXR activation can influence downstream molecular and cellular processes associated with hepatic responses and chemical-induced liver toxicity.
 
-FL_AOP60_predictor adopts an AOP-informed computational strategy to facilitate the identification and screening of chemicals with potential hepatotoxic effects.
+FL_AOP60_predictor adopts an AOP-informed computational strategy to facilitate the identification and screening of chemicals with potential hepatic steatosis effects.
 
 ## Key Features
 
 - **AOP60-guided prediction:** Machine learning-based prediction supported by mechanistic information associated with PXR activation.
 - **Chemical structure input:** Accepts chemical structures through SMILES notation or a molecular drawing interface.
 - **Automated molecular descriptor calculation:** Calculates the required molecular descriptors from the submitted chemical structure.
-- **Quantitative prediction:** Provides model-derived predictions of hepatotoxic potential.
+- **Quantitative prediction:** Provides model-derived predictions of hepatic steatosis potential.
 - **Applicability Domain (AD):** Evaluates whether a query chemical falls within the applicability domain of the training dataset.
 - **Interactive interface:** Provides an easy-to-use Streamlit-based graphical interface.
 - **Prediction visualization:** Presents prediction results in an accessible and interpretable format.
@@ -47,7 +47,7 @@ The prediction process follows the workflow outlined below:
 3. **Descriptor calculation:** Molecular descriptors are calculated using the integrated descriptor calculation pipeline.
 4. **Machine learning prediction:** The calculated descriptors are supplied to the trained predictive model.
 5. **Applicability domain assessment:** The structural applicability of the query chemical is evaluated against the model training domain.
-6. **Result visualization:** The predicted hepatotoxic potential and applicability domain information are displayed through the application interface.
+6. **Result visualization:** The predicted hepatic syteatosis potential and applicability domain information are displayed through the application interface.
 
 ## Installation
 
@@ -114,29 +114,11 @@ http://localhost:8501
 3. Enter or draw the chemical structure using the provided molecular structure input interface.
 4. Initiate the prediction process.
 5. Wait for molecular descriptor calculation and machine learning-based prediction.
-6. Review the predicted hepatotoxic potential and applicability domain assessment.
+6. Review the predicted hepatic steatosis potential and applicability domain assessment.
 
 For detailed instructions, refer to the **Manual** section available within the application.
 
-## Repository Structure
 
-The project repository is organized around the following components:
-
-```text
-FL_AOP60_predictor/
-│
-├── FL_AOP60_predictor.py    # Main Streamlit application
-├── requirements.txt         # Python dependencies
-├── README.md                # Project documentation
-│
-├── models/                  # Trained machine learning models
-├── data/                    # Supporting datasets (if distributed)
-├── descriptors/             # Descriptor-related resources
-│
-└── images/                  # Application screenshots and resources
-```
-
-*The directory structure should be adjusted to reflect the actual files included in the repository.*
 
 ## Applicability Domain
 
@@ -166,19 +148,24 @@ The application utilizes Python-based computational tools and machine learning t
 | Web application framework        | Streamlit                                  |
 | Molecular structure processing   | RDKit                                      |
 | Machine learning                 | Scikit-learn                               |
-| Molecular descriptor calculation | Integrated descriptor calculation pipeline |
-| Model interpretation             | SHAP (where applicable)                    |
+| Molecular descriptor calculation | Mordred                                    |
+| Model interpretation             | SHAP (single mode)                         |
 | Data processing                  | Pandas, NumPy                              |
 
 ## References
 
-1. OECD. *Users' Handbook Supplement to the Guidance Document for Developing and Assessing Adverse Outcome Pathways*. OECD Series on Testing and Assessment.
-2. OECD. *Guidance Document on Developing and Assessing Adverse Outcome Pathways*. OECD.
-3. AOP-Wiki. Adverse Outcome Pathway 60: Pregnane X Receptor activation and associated downstream biological events. [https://aopwiki.org/](https://aopwiki.org/)
+
+    1. Pore, S. and Roy, K., Development of AOP-Informed Predictive Models for Screening 
+        Chemicals with Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD) 
+        Induction Potential. ACS ES&T Toxicology. https://doi.org/10.1021/acsesttox.6c00050
+    
+    2. Pore, S. and Roy, K., 2025. Transforming modern drug discovery with machine 
+        learning–applications in ligand-based drug design. In Annual Reports in Medicinal 
+        Chemistry (Vol. 64, pp. 1-63). Academic Press. https://doi.org/10.1016/bs.armc.2025.08.001
 
 ## Disclaimer
 
-FL_AOP60_predictor is an academic and research-oriented computational tool developed to support the preliminary screening of chemicals for their potential hepatotoxic effects.
+FL_AOP60_predictor is an academic and research-oriented computational tool developed to support the preliminary screening of chemicals for their potential hepatic steatosis effects.
 
 The output represents model-based predictions and should not be interpreted as definitive evidence of toxicity or safety. The developers do not guarantee the accuracy of predictions for chemicals outside the model's applicability domain.
 
@@ -186,12 +173,10 @@ The application is not intended for regulatory decision-making or clinical use w
 
 ## Acknowledgements
 
-This tool has been developed as part of research activities involving machine learning, computational toxicology, quantitative structure–activity relationship (QSAR) modelling, and Adverse Outcome Pathway (AOP)-informed chemical toxicity assessment.
+This tool has been developed as part of research activities involving machine learning, computational toxicology, quantitative structure–activity relationship (QSAR) modeling, and Adverse Outcome Pathway (AOP)-informed chemical toxicity assessment.
 
 ## Contact
 
 For questions, suggestions, collaborations, or technical support, please refer to the contact information provided in the application.
 
----
 
-\<p align="center">   \<strong>FL_AOP60_predictor\</strong>\<br>   AOP-Informed Machine Learning for Computational Hepatotoxicity Screening \</p>
