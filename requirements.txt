@@ -9,3 +9,5 @@ rdkit
 mordred==1.2.0
 shap
 matplotlib
+numba
+llvmlite
