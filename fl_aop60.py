@@ -107,11 +107,6 @@ prot_des = data[7]
 cell_xtr = cell_tr.iloc[:,:-1]
 prot_xtr = prot_tr.iloc[:,:-1]
 
-cell_xtr1,__ = scale(cell_xtr, cell_xtr)
-prot_xtr1,__ = scale(prot_xtr, prot_xtr)
-cell_explainer = shap.Explainer(cell_model, cell_xtr1)
-protein_explainer = shap.Explainer(prot_model, prot_xtr1)
-
 
 def scale(df1, df2):
     avg = df1.mean()
@@ -119,6 +114,15 @@ def scale(df1, df2):
     sc_df1 = (df1-avg)/stdev
     sc_df2 = (df2-avg)/stdev
     return sc_df1, sc_df2
+
+
+cell_xtr1,__ = scale(cell_xtr, cell_xtr)
+prot_xtr1,__ = scale(prot_xtr, prot_xtr)
+cell_explainer = shap.Explainer(cell_model, cell_xtr1)
+protein_explainer = shap.Explainer(prot_model, prot_xtr1)
+
+
+
 
 
 def get_prediction(des, model_type):
