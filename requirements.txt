@@ -3,6 +3,7 @@ pandas
 openpyxl
 scikit-learn
 streamlit>=1.40.0
+streamlit-ketcher
 altair>=5.0.0
 pillow
 rdkit
